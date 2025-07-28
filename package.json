@@ -1,0 +1,69 @@
+{
+  "name": "git-patch-helper",
+  "displayName": "Git Patch Helper",
+  "description": "Удобный выбор файлов и патчей между ветками через GUI.",
+  "version": "0.0.1",
+  "publisher": "elxusy",
+  "engines": {
+    "vscode": ">=1.50.0"
+  },
+  "categories": ["SCM Providers", "Other"],
+  "activationEvents": [
+    "onCommand:gitPatchHelper.patchFilesFromBranch"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitPatchHelper.patchFilesFromBranch",
+        "title": "Git Patch Helper: Перенести изменения из ветки"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "git-patch-helper",
+          "title": "Git Patch Helper",
+          "icon": "icons/ironbr.svg"
+        }
+      ]
+    },
+    "views": {
+      "git-patch-helper": [
+        {
+          "id": "git-patch-helper-view",
+          "name": "Git Patch Helper"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitPatchHelper.patchFilesFromBranch",
+          "when": "view == git-patch-helper-view",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gitPatchHelper.patchFilesFromBranch"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "keywords": ["git", "patch", "branch", "merge", "scm"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "typescript": "^5.8.3",
+    "vsce": "^2.15.0",
+    "vscode": "^1.1.37"
+  }
+}
