@@ -5,18 +5,38 @@
   "version": "0.0.1",
   "publisher": "elxusy",
   "engines": {
-    "vscode": ">=1.50.0"
+    "vscode": "^1.99.0"
   },
   "categories": ["SCM Providers", "Other"],
   "activationEvents": [
-    "onCommand:gitPatchHelper.patchFilesFromBranch"
+    "onView:git-patch-helper-view"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "gitPatchHelper.patchFilesFromBranch",
-        "title": "Git Patch Helper: Перенести изменения из ветки"
+        "command": "gitPatchHelper.fetchBranches",
+        "title": "🔄 Обновить ветки"
+      },
+      {
+        "command": "gitPatchHelper.selectBranch",
+        "title": "Выбрать ветку"
+      },
+      {
+        "command": "gitPatchHelper.toggleFileSelection",
+        "title": "Выбрать файл"
+      },
+      {
+        "command": "gitPatchHelper.toggleStatusFilter",
+        "title": "Переключить фильтр"
+      },
+      {
+        "command": "gitPatchHelper.clearFilters",
+        "title": "Очистить фильтры"
+      },
+      {
+        "command": "gitPatchHelper.patchSelectedFiles",
+        "title": "🚀 Патчить выбранные файлы"
       }
     ],
     "viewsContainers": {
@@ -32,21 +52,24 @@
       "git-patch-helper": [
         {
           "id": "git-patch-helper-view",
-          "name": "Git Patch Helper"
+          "name": "Git Patch Helper",
+          "type": "webview"
         }
       ]
     },
     "menus": {
-      "view/title": [
-        {
-          "command": "gitPatchHelper.patchFilesFromBranch",
-          "when": "view == git-patch-helper-view",
-          "group": "navigation"
-        }
-      ],
       "commandPalette": [
         {
-          "command": "gitPatchHelper.patchFilesFromBranch"
+          "command": "gitPatchHelper.fetchBranches"
+        },
+        {
+          "command": "gitPatchHelper.selectBranch"
+        },
+        {
+          "command": "gitPatchHelper.toggleFileSelection"
+        },
+        {
+          "command": "gitPatchHelper.patchSelectedFiles"
         }
       ]
     }
@@ -64,6 +87,7 @@
     "@types/node": "^24.1.0",
     "typescript": "^5.8.3",
     "vsce": "^2.15.0",
-    "vscode": "^1.1.37"
+    "vscode": "^1.99.0"
   }
 }
+
